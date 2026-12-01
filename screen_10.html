@@ -3,122 +3,14 @@
 </style>
 
 
-<style id="vicegram-unified-viewport">html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;overflow:hidden!important;background:#000!important;overscroll-behavior:none}body{display:flex!important;justify-content:center!important;align-items:stretch!important}.screen,.stage{box-sizing:border-box!important;flex:none!important;position:relative!important;width:min(100vw,calc(100dvh * 709 / 1536))!important;height:100dvh!important;max-width:none!important;max-height:100dvh!important;margin:0 auto!important;overflow:hidden!important;background:#000!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important}.screen::after,.stage::after{content:none!important}.screen>.art,.stage>.art,.screen>img{clip-path:none!important}</style><style id="vicegram-mobile-lock">html,body{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;overflow:hidden!important;overscroll-behavior:none!important;-webkit-text-size-adjust:100%}.screen,.stage{height:100%!important;max-height:100%!important;overflow:hidden!important;overscroll-behavior:none!important;touch-action:manipulation}.page,.list,.grid,.gallery,.album-list,textarea,[style*="overflow:auto"]{overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}input,textarea,select{font-size:max(16px,1em)!important}</style></head><body><main class="screen"><img class="art" alt="" src="assets/10_3954476472.png"><section class="page"><div id="post" class="post"><button class="back" id="backPost"><span>‹</span> BACK TO ALBUM</button><h1>SINGLE POST</h1><button class="author" id="author"><span class="avatar">🌴</span><span><strong>@ryan.305</strong><small>Vice City · Leonida</small></span></button><img class="picture" src="assets/10_9257356850.jpg" alt="Sunset road in Vice City"><div class="actions"><button id="like" aria-label="Like">♡</button><span id="likes" class="count">2.4K likes</span><button id="commentJump" aria-label="Comments">♧</button><span class="count" id="commentCount">2 comments</span></div><p class="caption"><strong id="captionAuthor">ryan.305</strong> Leonida hits different at night. 🌴</p><div class="location">⌖ Vice City · Community Album</div><div class="comments" id="comments"><h3>COMMENTS</h3><div id="commentList"><p><b>@miami.dreams</b> This view is unreal!</p><p><b>@leonidaboys</b> 🔥🔥🔥</p></div><div class="comment-entry"><input id="commentText" placeholder="Add a comment..." maxlength="200"><button id="send">POST</button></div></div></div><div id="profile" class="profile"><button class="back" id="backProfile"><span>‹</span> BACK TO POST</button><h1>USER PROFILE</h1><div class="profile-head"><div class="avatar">🌴</div><div><strong>@ryan.305</strong><p>My moments. My city.</p><p>Leonida, USA</p></div></div><div class="stats"><div><b>12</b><small>Shots</small></div><div><b>86</b><small>Followers</small></div><div><b>24</b><small>Following</small></div></div><div class="gallery"><img src="assets/10_9257356850.jpg" alt="Photo by ryan.305" id="galleryPost"><div class="placeholder"></div><div class="placeholder"></div><div class="placeholder"></div></div></div></section><nav class="nav" aria-label="Bottom navigation"><button aria-label="Feed"></button><button aria-label="Discover"></button><button aria-label="New Moment"></button><button aria-label="Leonida Map"></button><button aria-label="Profile"></button></nav><script>
-const post=document.getElementById('post'),profile=document.getElementById('profile');function showProfile(){post.classList.add('hidden');profile.classList.add('active');document.querySelector('.page').scrollTop=0}function showPost(){post.classList.remove('hidden');profile.classList.remove('active');document.querySelector('.page').scrollTop=0}document.getElementById('author').onclick=showProfile;document.getElementById('captionAuthor').onclick=showProfile;document.getElementById('backProfile').onclick=showPost;document.getElementById('galleryPost').onclick=showPost;document.getElementById('backPost').onclick=()=>{alert('This is a standalone screen test. The album link will work after the screens are connected.')};let liked=false;document.getElementById('like').onclick=()=>{liked=!liked;document.getElementById('like').textContent=liked?'♥':'♡';document.getElementById('like').classList.toggle('liked',liked);document.getElementById('likes').textContent=liked?'2,401 likes':'2.4K likes'};document.getElementById('commentJump').onclick=()=>document.getElementById('comments').scrollIntoView({behavior:'smooth',block:'nearest'});let c=2;document.getElementById('send').onclick=()=>{let input=document.getElementById('commentText'),t=input.value.trim();if(!t)return;let p=document.createElement('p');let b=document.createElement('b');b.textContent='@you ';p.append(b,document.createTextNode(t));document.getElementById('commentList').append(p);input.value='';c++;document.getElementById('commentCount').textContent=c+' comments'};document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>alert('Navigation will be connected in the combined app.'));
-</script></main>
-<script>
-(function(){
-const page=10;
-function go(to,info){parent.postMessage({vicegram:true,action:'go',to,info:info||{}},'*')}
-function notice(text){parent.postMessage({vicegram:true,action:'notice',text},'*')}
-document.addEventListener('click',function(e){
- const nav=e.target.closest('.nav button');
- if(nav){e.stopImmediatePropagation();e.preventDefault();go([3,3,4,5,6][[...nav.parentElement.children].indexOf(nav)]);return}
- if(page===5){
-   const photo=e.target.closest('.photo');
-   if(photo){e.stopImmediatePropagation();e.preventDefault();go(10,{area:document.getElementById('areaTitle')?.textContent||'Vice City'});return}
- }
- if(page===6||page===7){
-   const stat=e.target.closest('.stat');
-   if(stat){let index=[...stat.parentElement.children].indexOf(stat);if(index===1||index===2){e.stopImmediatePropagation();go(index===1?8:9);return}}
-   if(e.target.closest('#grid img,#gallery img')){e.stopImmediatePropagation();go(10);return}
- }
- if(page===8||page===9){
-   const person=e.target.closest('.person');
-   if(person){e.stopImmediatePropagation();go(7,{username:person.dataset.user});return}
- }
- if(page===10){
-   if(e.target.closest('#author')){e.stopImmediatePropagation();go(7,{username:'ryan.305'});return}
-   if(e.target.closest('#backPost')){e.stopImmediatePropagation();go(5);return}
- }
-},true);
-if(page===2){
- document.getElementById('submit')?.addEventListener('click',()=>{
-   setTimeout(()=>{
-     const msg=document.getElementById('msg')?.textContent||'';
-     if(msg.startsWith('Form works.')){try{localStorage.setItem('vicegram_demo_user',document.getElementById('username')?.value||'vicecity_player')}catch(e){}go(3)}
-   },0);
- });
-}
-if(page===4){
- document.getElementById('share')?.addEventListener('click',()=>{
-  setTimeout(()=>{const posts=JSON.parse(localStorage.getItem('vicegram_posts')||'[]');if(posts.length){notice('Moment saved. Opening THE FEED.');go(3)}},70);
- });
-}
-if(page===3){
- const main=document.querySelector('.screen');
- const feed=document.createElement('div');
- feed.style.cssText='position:absolute;top:32%;left:6%;right:6%;bottom:11%;overflow:auto;color:white;font:14px Arial;scrollbar-width:none';
- main.appendChild(feed);
- let posts=[];try{posts=JSON.parse(localStorage.getItem('vicegram_posts')||'[]')}catch(e){}
- posts.forEach((p,i)=>{
-   const item=document.createElement('div');item.style.cssText='margin-bottom:16px;cursor:pointer';
-   const who=document.createElement('div');who.textContent='@'+(localStorage.getItem('vicegram_demo_user')||'vicecity_player');who.style.cssText='padding:9px 0;font-weight:bold';
-   const img=document.createElement('img');img.src=p.image;img.style.cssText='width:100%;height:auto;max-height:320px;object-fit:contain;border-radius:8px';
-   const caption=document.createElement('p');caption.textContent=p.caption||'';item.append(who,img,caption);
-   item.addEventListener('click',()=>go(10,{postIndex:i}));feed.append(item)
- });
-}
-if(page===7){
- window.addEventListener('message',e=>{if(e.data?.vicegramProfile){const name=document.querySelector('.name');if(name)name.textContent='@'+e.data.vicegramProfile}});
-}
-if(page===10){
- window.addEventListener('message',e=>{if(e.data?.vicegramPost){const info=e.data.vicegramPost;if(info.area){const area=document.querySelector('.location');if(area)area.textContent=info.area}}});
-}
-})();
-</script>
-
-<script>
-(function(){
-function showUploadedPost(index){
- let posts=[];try{posts=JSON.parse(localStorage.getItem('vicegram_posts')||'[]')}catch(e){}
- const item=posts[index];if(!item||!item.image)return;
- window.vicegramActivePostIndex=index;
- window.vicegramActivePostKey='vicegram_post_comments_'+index;
-
- const username=localStorage.getItem('vicegram_demo_user')||'vicecity_player';
- const photo=document.querySelector('#post .picture');
- photo.src=item.image;photo.alt='Photo uploaded by '+username;
- document.querySelector('#author strong').textContent='@'+username;
- document.querySelector('#author small').textContent=(item.location||'Leonida')+' · Leonida';
- const caption=document.querySelector('#post .caption');
- caption.replaceChildren();
- const author=document.createElement('strong');author.id='captionAuthor';author.textContent=username;
- author.onclick=()=>parent.postMessage({vicegram:true,action:'go',to:6},'*');
- caption.append(author,document.createTextNode(' '+(item.caption||'')));
- document.querySelector('#post .location').textContent='⌖ '+(item.location||'Leonida');
- document.getElementById('likes').textContent='0 likes';
- const list=document.getElementById('commentList');list.replaceChildren();
- let saved=[];try{saved=JSON.parse(localStorage.getItem(window.vicegramActivePostKey)||'[]')}catch(e){}
- if(!Array.isArray(saved))saved=[];
- for(const entry of saved){const row=document.createElement('p'),who=document.createElement('b');who.textContent='@'+(entry.author||'you')+' ';row.append(who,document.createTextNode(entry.text||''));list.append(row)}
- document.getElementById('commentCount').textContent=saved.length+' comments';
-
- document.querySelector('#author').onclick=()=>parent.postMessage({vicegram:true,action:'go',to:6},'*');
- document.querySelector('#backPost').onclick=()=>parent.postMessage({vicegram:true,action:'go',to:3},'*');
- document.querySelector('#galleryPost').src=item.image;
-}
-window.addEventListener('message',e=>{
- if(e.data&&e.data.vicegramPost&&Number.isInteger(e.data.vicegramPost.postIndex))showUploadedPost(e.data.vicegramPost.postIndex);
-});
-})();
-</script>
-
-<script>
-(function(){
- const send=document.getElementById('send'),input=document.getElementById('commentText');
- send.onclick=function(){
-  const text=input.value.trim();if(!text)return;
-  const key=window.vicegramActivePostKey||'vicegram_demo_post_comments';
-  let entries=[];try{entries=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
-  if(!Array.isArray(entries))entries=[];
-  const author=localStorage.getItem('vicegram_demo_user')||'you';
-  entries.push({author,text});
-  try{localStorage.setItem(key,JSON.stringify(entries))}catch(e){alert('Unable to save comments in this browser.')} 
-  const row=document.createElement('p'),who=document.createElement('b');who.textContent='@'+author+' ';row.append(who,document.createTextNode(text));document.getElementById('commentList').append(row);
-  document.getElementById('commentCount').textContent=entries.length+' comments';input.value='';
- };
- input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send.click()}});
-})();
-</script>
-</body></html>
+<style id="vicegram-unified-viewport">html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;overflow:hidden!important;background:#000!important;overscroll-behavior:none}body{display:flex!important;justify-content:center!important;align-items:stretch!important}.screen,.stage{box-sizing:border-box!important;flex:none!important;position:relative!important;width:100%!important;height:100dvh!important;max-width:none!important;max-height:100dvh!important;margin:0 auto!important;overflow:hidden!important;background:#000!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important}.screen::after,.stage::after{content:none!important}.screen>.art,.stage>.art,.screen>img{clip-path:none!important}</style><style id="vicegram-mobile-lock">html,body{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;overflow:hidden!important;overscroll-behavior:none!important;-webkit-text-size-adjust:100%}.screen,.stage{height:100%!important;max-height:100%!important;overflow:hidden!important;overscroll-behavior:none!important;touch-action:manipulation}.page,.list,.grid,.gallery,.album-list,textarea,[style*="overflow:auto"]{overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}input,textarea,select{font-size:max(16px,1em)!important}</style><style id="full-width">.screen,.stage{width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important}</style></head><body><main class="screen"><img class="art" alt="" src="assets/10_3954476472.png"><section class="page"><button class="back" id="backPost"><span>‹</span> BACK</button><h1>SINGLE POST</h1><p id="emptyPost">No publication selected.</p><div id="post" hidden><button class="author" id="author"><span class="avatar">🌴</span><span><strong></strong><small></small></span></button><img class="picture" alt=""><div class="actions"><button id="like" aria-label="Like">♡</button><span id="likes" class="count"></span><button id="commentJump" aria-label="Comments">♧</button><span id="commentCount" class="count"></span></div><p class="caption"></p><div class="location"></div><div class="comments" id="comments"><h3>COMMENTS</h3><div id="commentList"></div><div class="comment-entry"><input id="commentText" placeholder="Add a comment..." maxlength="200"><button id="send">POST</button></div></div></div></section><nav class="nav" aria-label="Bottom navigation"><button aria-label="Feed"></button><button aria-label="Discover"></button><button aria-label="New Moment"></button><button aria-label="Leonida Map"></button><button aria-label="Profile"></button></nav><script>
+const $=id=>document.getElementById(id);let index=null,item=null,username=localStorage.getItem('vicegram_demo_user')||'vicecity_player';
+function go(to,info={}){parent.postMessage({vicegram:true,action:'go',to,info},'*')}
+function read(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}}
+function key(s){return 'vicegram_post_'+s+'_'+index}
+function refresh(){let liked=read(key('liked'),false),comments=read(key('comments'),[]);$('like').textContent=liked?'♥':'♡';$('like').classList.toggle('liked',liked);$('likes').textContent=(liked?1:0)+' likes';$('commentCount').textContent=comments.length+' comments';$('commentList').replaceChildren();for(const e of comments){let p=document.createElement('p'),b=document.createElement('b');b.textContent='@'+e.author+' ';p.append(b,document.createTextNode(e.text));$('commentList').append(p)}}
+window.addEventListener('message',e=>{if(e.source!==parent||!e.data?.vicegramPost)return;let n=e.data.vicegramPost.postIndex;let posts=read('vicegram_posts',[]);if(!Number.isInteger(n)||!posts[n]?.image)return;index=n;item=posts[n];$('emptyPost').hidden=true;$('post').hidden=false;document.querySelector('.picture').src=item.image;document.querySelector('#author strong').textContent='@'+username;document.querySelector('#author small').textContent=item.location||'Leonida';document.querySelector('.caption').textContent=username+' '+(item.caption||'');document.querySelector('.location').textContent=item.location||'Leonida';refresh()});
+$('like').onclick=()=>{if(index===null)return;localStorage.setItem(key('liked'),JSON.stringify(!read(key('liked'),false)));refresh()};
+$('send').onclick=()=>{let t=$('commentText').value.trim();if(index===null||!t)return;let a=read(key('comments'),[]);a.push({author:username,text:t});localStorage.setItem(key('comments'),JSON.stringify(a));$('commentText').value='';refresh()};
+$('commentJump').onclick=()=>$('comments').scrollIntoView({block:'nearest'});$('backPost').onclick=()=>go(3);$('author').onclick=()=>go(6);document.querySelectorAll('.nav button').forEach((b,i)=>b.onclick=()=>go([3,3,4,5,6][i]));
+</script></main></body></html>
