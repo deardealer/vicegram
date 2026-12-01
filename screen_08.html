@@ -11,13 +11,15 @@ body{display:flex!important;justify-content:center!important;align-items:stretch
 .screen,.stage{box-sizing:border-box!important;flex:none!important;position:relative!important;width:calc(100vw - 12px)!important;height:100dvh!important;max-height:100dvh!important;max-width:none!important;min-height:0!important;margin:0 auto!important;overflow:hidden!important}
 @supports(height:100svh){.screen,.stage{height:100svh!important;max-height:100svh!important}}
 </style>
+
 <style id="vicegram-no-outer-frame">
-.screen,.stage{border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;background:#000!important}
+html,body{background:#000!important;overscroll-behavior:none}
+.screen,.stage{width:min(100vw,calc(100dvh * 946 / 2048))!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;background:#000!important}
+@supports(height:100svh){.screen,.stage{width:min(100vw,calc(100svh * 946 / 2048))!important;height:100svh!important;max-height:100svh!important}}
 .screen::after,.stage::after{border:0!important;box-shadow:none!important}
-.screen>.art,.screen>img:not(.navart){clip-path:inset(1.6% 1.6% 1.6% 1.6%);}
-.screen>.navart{clip-path:inset(0 1.6% 12% 1.6%)}
+.screen>.art,.stage>.art,.screen>img:not(.navart){clip-path:inset(2.5% 2.5% 2.5% 2.5% round 10% / 5%);}
+.screen>.navart{clip-path:inset(0 2.5% 20% 2.5% round 0 0 10% 10% / 0 0 35% 35%)}
 .screen>.frame{display:none!important}
-.screen,.stage{width:100vw!important;max-width:calc(100dvh * 946 / 2048)!important}
 </style>
 </head><body><main class="screen"><div class="frame"></div><header class="head"><button class="back" aria-label="Back" onclick="history.back()">‹</button><h1>FOLLOWERS</h1></header><div class="sub">@vicecity_player · Followers</div><section class="list" aria-label="Followers list"><button class="person" data-user="ryan.305"><span class="avatar">R</span><span class="detail"><strong>@ryan.305</strong><small>Vice City nights</small></span><span class="chevron">›</span></button><button class="person" data-user="miami.dreams"><span class="avatar">M</span><span class="detail"><strong>@miami.dreams</strong><small>Vice Beach</small></span><span class="chevron">›</span></button><button class="person" data-user="leonidaboys"><span class="avatar">L</span><span class="detail"><strong>@leonidaboys</strong><small>Welcome to Leonida</small></span><span class="chevron">›</span></button><button class="person" data-user="vice.style"><span class="avatar">V</span><span class="detail"><strong>@vice.style</strong><small>Life in Leonida</small></span><span class="chevron">›</span></button><button class="person" data-user="sunset.driver"><span class="avatar">S</span><span class="detail"><strong>@sunset.driver</strong><small>Chasing sunsets</small></span><span class="chevron">›</span></button><button class="person" data-user="ocean.drive"><span class="avatar">O</span><span class="detail"><strong>@ocean.drive</strong><small>Ocean Drive</small></span><span class="chevron">›</span></button></section><img class="navart" alt="" src="assets/08_7109663525.png"><nav class="nav" aria-label="Navigation"><button aria-label="The Feed"></button><button aria-label="Discover"></button><button aria-label="New Moment"></button><button aria-label="Leonida Map"></button><button aria-label="Profile"></button></nav><div id="toast" class="toast"></div></main><script>
 const toast=document.getElementById('toast');let timer;function note(t){toast.textContent=t;toast.style.display='block';clearTimeout(timer);timer=setTimeout(()=>toast.style.display='none',2200)}
