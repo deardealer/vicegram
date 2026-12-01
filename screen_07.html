@@ -6,13 +6,15 @@ body{display:flex!important;justify-content:center!important;align-items:stretch
 .screen,.stage{box-sizing:border-box!important;flex:none!important;position:relative!important;width:calc(100vw - 12px)!important;height:100dvh!important;max-height:100dvh!important;max-width:none!important;min-height:0!important;margin:0 auto!important;overflow:hidden!important}
 @supports(height:100svh){.screen,.stage{height:100svh!important;max-height:100svh!important}}
 </style>
-<style id="vicegram-no-outer-frame">
-.screen,.stage{border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;background:#000!important}
-.screen::after,.stage::after{border:0!important;box-shadow:none!important}
-.screen>.art,.screen>img:not(.navart){clip-path:inset(1.6% 1.6% 1.6% 1.6%);}
-.screen>.navart{clip-path:inset(0 1.6% 12% 1.6%)}
 
-.screen,.stage{width:100vw!important;max-width:calc(100dvh * 946 / 2048)!important}
+<style id="vicegram-no-outer-frame">
+html,body{background:#000!important;overscroll-behavior:none}
+.screen,.stage{width:min(100vw,calc(100dvh * 946 / 2048))!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;background:#000!important}
+@supports(height:100svh){.screen,.stage{width:min(100vw,calc(100svh * 946 / 2048))!important;height:100svh!important;max-height:100svh!important}}
+.screen::after,.stage::after{border:0!important;box-shadow:none!important}
+.screen>.art,.stage>.art,.screen>img:not(.navart){clip-path:inset(2.5% 2.5% 2.5% 2.5% round 10% / 5%);}
+.screen>.navart{clip-path:inset(0 2.5% 20% 2.5% round 0 0 10% 10% / 0 0 35% 35%)}
+
 </style>
 </head><body><main class="screen"><img class="art" alt="VICEGRAM profile" src="assets/07_3673956987.png"><div class="name">@leonida_player</div><div class="bio">Life in Leonida.</div><div class="stats"><div class="stat"><strong id="shots">0</strong><span>Shots</span></div><div class="stat"><strong>0</strong><span>Followers</span></div><div class="stat"><strong>0</strong><span>Following</span></div></div><div id="empty" class="empty">No moments yet.</div><div class="gallery" id="gallery"></div><nav class="nav" aria-label="Navigation"><button aria-label="Feed"></button><button aria-label="Discover"></button><button aria-label="New Moment"></button><button aria-label="Map"></button><button aria-label="Profile"></button></nav><div class="notice" id="notice" role="status"></div></main><script>
 // Read-only public profile: no upload, edit, or sharing controls.
