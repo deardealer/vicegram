@@ -20,7 +20,7 @@ function go(to,info){parent.postMessage({vicegram:true,action:'go',to,info:info|
 function notice(text){parent.postMessage({vicegram:true,action:'notice',text},'*')}
 document.addEventListener('click',function(e){
  const nav=e.target.closest('.nav button');
- if(nav){e.stopImmediatePropagation();e.preventDefault();go([3,3,4,5,6][[...nav.parentElement.children].indexOf(nav)]);return}
+ if(nav){e.stopImmediatePropagation();e.preventDefault();go([3,11,4,5,6][[...nav.parentElement.children].indexOf(nav)]);return}
  if(page===5){
    const photo=e.target.closest('.photo');
    if(photo){e.stopImmediatePropagation();e.preventDefault();go(10,{area:document.getElementById('areaTitle')?.textContent||'Vice City'});return}
